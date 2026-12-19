@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081b18">
+<title>Feliz Navidad, mi pequeña</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;color:#fff}
+.scene{
+  position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;
+  display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 55%,#174b3c 0%,#0b2b25 42%,#061713 100%);
+  cursor:pointer;touch-action:manipulation
+}
+.scene:before,.scene:after{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none}
+.scene:before{background:radial-gradient(circle at 18% 20%,#d9ffd51b 0 2px,transparent 3px),radial-gradient(circle at 78% 32%,#fff2c522 0 2px,transparent 3px),radial-gradient(circle at 64% 78%,#fff 0 1px,transparent 2px);background-size:130px 150px,170px 180px,90px 110px;animation:drift 24s linear infinite}
+.scene:after{background:radial-gradient(ellipse at 50% 100%,#c1a36c30,transparent 50%)}
+@keyframes drift{to{transform:translateY(90px)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8d8;box-shadow:0 0 9px 3px #fff4bd88;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.55)}}
+.tree-wrap{position:relative;width:min(88vw,430px);height:min(75svh,680px);display:grid;place-items:center;transition:opacity .8s,transform .8s}
+.tree-wrap svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 22px #020c0a99)}
+.title{position:absolute;top:7%;left:0;width:100%;text-align:center;padding:0 14px;font-size:clamp(27px,7vw,39px);line-height:1.15;color:#fff0c4;text-shadow:0 0 16px #ffe7a477;transition:opacity .7s,transform .7s}
+.hint{position:absolute;bottom:5%;width:100%;text-align:center;padding:0 18px;font:15px system-ui;color:#e5f4e8d9;letter-spacing:.2px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.snow{position:absolute;top:-20px;color:#f7fff9;opacity:.8;pointer-events:none;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(25px,110svh,0) rotate(240deg)}}
+.message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;transform:scale(1.04);pointer-events:none;transition:opacity .9s,transform .9s;background:radial-gradient(ellipse at center,#1b5946 0%,#0b2b24 56%,#061713 100%)}
+.message h1{font-size:clamp(34px,9vw,52px);line-height:1.2;margin:0;color:#fff0c4;text-shadow:0 0 22px #ffdf8b77}
+.message p{font-size:18px;line-height:1.6;color:#f2f3df;margin:18px 0 0}
+.message .sparkle{font-size:34px;margin-bottom:20px;animation:twinkle 2s infinite alternate}
+.scene.open .tree-wrap,.scene.open .title,.scene.open .hint{opacity:0;transform:scale(.94);pointer-events:none}
+.scene.open .message{opacity:1;transform:scale(1);pointer-events:auto}
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-label="Tarjeta navideña interactiva">
+  <div id="stars"></div>
+  <div class="title">Una noche especial ✨</div>
+  <div class="tree-wrap">
+    <svg viewBox="0 0 420 650" role="img" aria-label="Árbol de Navidad decorado">
+      <defs>
+        <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#39866a"/><stop offset=".48" stop-color="#176044"/><stop offset="1" stop-color="#083b30"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff6c8"/><stop offset="1" stop-color="#e6ad4e"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="210" cy="606" rx="145" ry="19" fill="#d9c18b" opacity=".15"/>
+      <path d="M187 520h46v93h-46z" fill="#765039"/>
+      <path d="M210 38 178 112 195 108 135 210 164 201 103 313 145 300 68 440 352 440 275 300 317 313 256 201 285 210 225 108 242 112z"
+        fill="url(#pine)" stroke="#78b99a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M210 38 199 62 210 83 221 62z" fill="url(#gold)" stroke="#fff3c0" stroke-width="2" filter="url(#glow)"/>
+      <path d="M160 210Q210 248 260 210M126 320Q210 372 294 320M91 426Q210 493 329 426" fill="none" stroke="#e9b96b" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <path d="M160 210Q210 248 260 210M126 320Q210 372 294 320M91 426Q210 493 329 426" fill="none" stroke="#fff0bd" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+      <g filter="url(#glow)">
+        <g fill="#ffe9a6"><circle cx="183" cy="172" r="5"/><circle cx="237" cy="189" r="5"/><circle cx="157" cy="278" r="5"/><circle cx="218" cy="293" r="5"/><circle cx="270" cy="279" r="5"/><circle cx="125" cy="385" r="5"/><circle cx="190" cy="402" r="5"/><circle cx="253" cy="389" r="5"/><circle cx="302" cy="405" r="5"/></g>
+        <g stroke="#ffe9b1" stroke-width="2">
+          <circle cx="210" cy="145" r="12" fill="#c84b4b"/><circle cx="145" cy="239" r="12" fill="#d9a94e"/>
+          <circle cx="267" cy="238" r="12" fill="#b64b59"/><circle cx="205" cy="270" r="12" fill="#e2bd68"/>
+          <circle cx="112" cy="355" r="13" fill="#b64b59"/><circle cx="211" cy="359" r="13" fill="#d9a94e"/>
+          <circle cx="292" cy="351" r="13" fill="#c84b4b"/><circle cx="164" cy="438" r="13" fill="#d9a94e"/>
+          <circle cx="257" cy="449" r="13" fill="#b64b59"/>
+        </g>
+      </g>
+      <g transform="translate(210 226)" filter="url(#glow)">
+        <path d="M0 0C-27-30-52-15-38 5c9 13 26 10 38-3C12 15 31 19 40 5 53-15 27-31 0 0Z" fill="#c83f4e" stroke="#ffcf9d" stroke-width="2"/>
+        <circle r="6" fill="#ffe8a8"/><path d="M-3 7-17 31 1 20 16 32 9 5" fill="#c83f4e"/>
+      </g>
+      <g transform="translate(145 350) scale(.72)"><path d="M0 0C-27-30-52-15-38 5c9 13 26 10 38-3C12 15 31 19 40 5 53-15 27-31 0 0Z" fill="#c83f4e" stroke="#ffcf9d" stroke-width="2"/><circle r="6" fill="#ffe8a8"/></g>
+      <g transform="translate(286 430) scale(.72)"><path d="M0 0C-27-30-52-15-38 5c9 13 26 10 38-3C12 15 31 19 40 5 53-15 27-31 0 0Z" fill="#c83f4e" stroke="#ffcf9d" stroke-width="2"/><circle r="6" fill="#ffe8a8"/></g>
+    </svg>
+  </div>
+  <div class="hint">Toca la pantalla para abrir tu sorpresa ✨</div>
+  <section class="message" aria-live="polite">
+    <div class="sparkle">✦ ❄ ✦</div>
+    <h1>Feliz Navidad,<br>mi pequeña ❤️</h1>
+    <p>Que tu noche esté llena de magia, alegría y momentos bonitos.</p>
+    <div class="sparkle" style="margin-top:22px">✨</div>
+  </section>
+</main>
+<script>
+const scene=document.getElementById('scene');
+const stars=document.getElementById('stars');
+for(let i=0;i<55;i++){
+  const s=document.createElement('i');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';stars.appendChild(s);
+}
+for(let i=0;i<24;i++){
+  const f=document.createElement('span');f.className='snow';
+  f.textContent=i%3===0?'❄':'·';f.style.left=Math.random()*100+'%';
+  f.style.animation=`fall ${8+Math.random()*10}s linear ${-Math.random()*15}s infinite`;
+  f.style.fontSize=(10+Math.random()*12)+'px';scene.appendChild(f);
+}
+scene.addEventListener('click',()=>scene.classList.toggle('open'));
+</script>
+</body>
+</html>
